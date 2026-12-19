@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AgriShare Premium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{margin:0;font-family:'Segoe UI',Arial;box-sizing:border-box}
+body{background:#0a0a0a;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;background:#0F1F0F;min-height:100vh;position:relative;padding-bottom:85px}
+.card-box{background:rgba(255,255,255,0.08);width:370px;padding:32px;border-radius:28px;border:1px solid rgba(255,255,255,0.15);text-align:center}
+.card-box input,.form-box input,.form-box select{width:100%;padding:14px;margin:8px 0;border:none;border-radius:14px;background:rgba(255,255,255,0.12);color:white;outline:none}
+.card-box input::placeholder,.form-box input::placeholder{color:#aaa}
+.form-box select option{color:#000}
+.btn{width:100%;background:linear-gradient(90deg,#FFD700,#FFA500);color:#000;padding:15px;border:none;border-radius:14px;font-size:16px;font-weight:900;cursor:pointer;margin-top:12px}
+.btn-outline{width:100%;background:transparent;color:#FFD700;padding:13px;border:1px solid #FFD700;border-radius:14px;font-weight:900;cursor:pointer;margin-top:10px}
+.role{display:flex;gap:8px;margin:14px 0;background:rgba(255,255,255,0.08);padding:5px;border-radius:14px}
+.role button{flex:1;padding:11px;border:none;background:transparent;color:#bbb;border-radius:10px;cursor:pointer;font-weight:bold}
+.role button.active{background:#FFD700;color:#000}
+.top{padding:18px 16px 5px;display:flex;justify-content:space-between;align-items:center}
+.pill{background:#FFD700;color:#000;padding:6px 12px;border-radius:20px;font-weight:900;font-size:12px}
+.banner{margin:12px 16px;background:linear-gradient(90deg,#FFD700,#FF8C00);color:#000;padding:16px;border-radius:18px}
+.banner b{font-size:17px}
+.banner p{font-size:12px;margin-top:3px}
+.search{padding:8px 16px}
+.search input{width:100%;padding:13px 16px;border-radius:16px;border:none;background:#1E3A1E;color:white;outline:none}
+.cats{display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+.cats span{background:#1E3A1E;padding:8px 14px;border-radius:20px;font-size:12px;white-space:nowrap;border:1px solid #2a4a2a;cursor:pointer;color:white}
+.cats span.on{background:#FFD700;color:#000;font-weight:900}
+.stats{display:flex;gap:8px;padding:5px 16px}
+.stat{background:#1A2E1A;flex:1;padding:12px 4px;border-radius:14px;text-align:center}
+.stat b{font-size:18px;color:#FFD700}
+.stat span{font-size:11px;color:#aaa}
+.card{background:#1A2E1A;margin:12px 16px;padding:12px;border-radius:18px;display:flex;gap:12px;align-items:center}
+.card img{width:95px;height:75px;border-radius:14px;object-fit:cover}
+.card button{background:#FFD700;color:#000;border:none;padding:8px 16px;border-radius:20px;margin-top:7px;cursor:pointer;font-weight:900;font-size:12px}
+.price{color:#FFD700;font-weight:900}
+.loc{font-size:11px;color:#999;margin-top:2px}
+.tag{background:rgba(255,215,0,0.15);color:#FFD700;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:bold}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#0F1F0F;display:flex;justify-content:space-around;padding:13px 0;border-top:1px solid #222;z-index:10}
+.bottom span{color:#666;font-size:12px;text-align:center;font-weight:bold;cursor:pointer}
+.bottom span.on{color:#FFD700}
+.page{padding:16px}
+.chatbox{background:#1A2E1A;padding:12px;border-radius:14px;margin-bottom:10px}
+.msg{background:#2a4a2a;padding:10px;border-radius:12px;margin:6px 0;font-size:13px;color:white}
+.msg.me{background:#FFD700;color:#000;margin-left:40px}
+.input-row{display:flex;gap:8px;margin-top:10px}
+.input-row input{flex:1;padding:12px;border-radius:14px;border:none;background:#1E3A1E;color:white;outline:none}
+.input-row button{background:#FFD700;border:none;padding:12px 16px;border-radius:14px;font-weight:900;cursor:pointer}
+.prof{text-align:center;padding:20px}
+.avatar{font-size:60px;background:#1A2E1A;width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.form-box{padding:16px}
+label{color:#aaa;font-size:12px;margin-left:4px}
+</style>
+</head>
+<body>
+
+<div class="app" id="loginPage" style="display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at top,#1E3A1E,#0F1F0F)">
+<div class="card-box">
+<div style="font-size:50px">🌾</div>
+<h2 style="font-size:30px;color:white">Agri<span style="color:#FFD700">Share</span></h2>
+<p style="color:#aaa;font-size:12px;margin:8px 0 15px;letter-spacing:1px">PREMIUM FARM EQUIPMENT RENTAL</p>
+<div class="role"><button id="btnFarmer" class="active" onclick="setRole('Farmer')">FARMER</button><button id="btnOwner" onclick="setRole('Owner')">OWNER</button></div>
+<input type="tel" placeholder="Mobile Number" value="9876543210"><input type="password" placeholder="Password" value="1234">
+<button class="btn" onclick="login()">LOGIN →</button>
+<p style="margin-top:16px;font-size:13px;color:#aaa">New here? <a href="#" style="color:#FFD700;font-weight:bold;text-decoration:none">Create Account</a></p>
+</div>
+</div>
+
+<div class="app" id="mainApp" style="display:none">
+
+<div id="homePage">
+<div class="top"><div><b style="color:white;font-size:22px">Agri<span style="color:#FFD700">Share</span></b><br><span style="font-size:12px;color:#aaa" id="welcomeText">Hi, Ramesh • Warangal</span></div><span class="pill">🔔 2 New</span></div>
+<div class="banner"><b>Festival Offer - 20% OFF</b><p>On all Harvesters this week. Use code: FARM20</p></div>
+<div class="search"><input id="searchInput" oninput="filterCards()" placeholder="Search Tractor, Harvester..."></div>
+<div class="cats" id="catBar"><span class="on" onclick="setCat(this,'All')">All</span><span onclick="setCat(this,'Tractor')">Tractor</span><span onclick="setCat(this,'Harvester')">Harvester</span><span onclick="setCat(this,'Rotavator')">Rotavator</span></div>
+<div class="stats"><div class="stat"><b id="bookCount">0</b><br><span>Bookings</span></div><div class="stat"><b>2</b><br><span>Pending</span></div><div class="stat"><b>Rs. 2,400</b><br><span>Spent</span></div></div>
+<p style="padding:14px 16px 0;font-weight:900;font-size:16px;color:white">Trending Near You</p>
+<div id="cardList">
+<div class="card" data-name="John Deere Tractor" data-cat="Tractor"><img src="https://images.unsplash.com/photo-1530267981375-f0de937f5f13?w=300"><div><b style="color:white">John Deere Tractor</b> <span class="tag">TOP RATED</span><br><span class="price">Rs. 800 / day</span><br><span class="loc">Warangal • 2.5 km • 4.8 Star</span><br><button onclick="bookThis('John Deere Tractor','Rs. 800')">Book Now</button></div></div>
+<div class="card" data-name="Harvester Pro Max" data-cat="Harvester"><img src="https://images.unsplash.com/photo-1592805144716-feeccccef5ac?w=300"><div><b style="color:white">Harvester Pro Max</b> <span class="tag">NEW</span><br><span class="price">Rs. 1,500 / day</span><br><span class="loc">Karimnagar • 5 km • 4.9 Star</span><br><button onclick="bookThis('Harvester Pro Max','Rs. 1,500')">Book Now</button></div></div>
+<div class="card" data-name="Rotavator X1" data-cat="Rotavator"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=300"><div><b style="color:white">Rotavator X1</b> <span class="tag">20% OFF</span><br><span class="price">Rs. 500 / day</span><br><span class="loc">Nizamabad • 8 km • 4.7 Star</span><br><button onclick="bookThis('Rotavator X1','Rs. 500')">Book Now</button></div></div>
+</div>
+<div id="ownerHomeExtra" style="display:none;padding:0 16px"><button class="btn" onclick="showTab('addPage','navAdd')">+ Add New Equipment</button><br><br><div style="background:#1A2E1A;padding:14px;border-radius:14px;color:white"><b>Your Earnings This Month</b><br><span style="color:#FFD700;font-size:22px;font-weight:900">Rs. 9,800</span><br><span style="font-size:12px;color:#aaa">12 Bookings Completed</span></div></div>
+</div>
+
+<div id="bookingsPage" style="display:none">
+<div class="top"><b style="color:white;font-size:22px">My Bookings</b></div>
+<div id="bookingList" class="page"><p style="color:#aaa;text-align:center;padding:20px">No bookings yet.<br>Go to Home and tap Book Now</p></div>
+</div>
+
+<div id="addPage" style="display:none">
+<div class="top"><b style="color:white;font-size:22px">Add New Equipment</b></div>
+<div class="form-box">
+<label>Equipment Name</label><input id="eqName" placeholder="Ex: Mahindra Tractor">
+<label>Category</label><select id="eqCat"><option>Tractor</option><option>Harvester</option><option>Rotavator</option><option>Sprayer</option></select>
+<label>Price Per Day (Rs.)</label><input id="eqPrice" type="number" placeholder="Ex: 800">
+<label>Location</label><input id="eqLoc" placeholder="Ex: Warangal">
+<button class="btn" onclick="addEquipment()">ADD EQUIPMENT</button>
+<button class="btn-outline" onclick="showTab('homePage','navHome')">Cancel</button>
+</div>
+</div>
+
+<div id="chatPage" style="display:none">
+<div class="top"><b style="color:white;font-size:22px">Chat</b></div>
+<div class="page">
+<div class="chatbox"><b style="color:white">Suresh - Tractor Owner</b><br><span style="font-size:12px;color:#aaa">Online • Warangal</span>
+<div class="msg">Hello Ramesh! Tractor is ready, when do you need it?</div>
+<div class="msg me">Tomorrow morning at 7 AM</div>
+<div class="msg">Okay, meet at the pump at 7 AM</div>
+<div id="chatMsgs"></div>
+<div class="input-row"><input id="chatInput" placeholder="Type message..."><button onclick="sendMsg()">Send</button></div>
+</div>
+</div>
+</div>
+
+<div id="profilePage" style="display:none">
+<div class="prof"><div class="avatar">👨‍🌾</div><b style="color:white;font-size:22px" id="profileName">Ramesh Kumar</b><br><span style="color:#aaa;font-size:13px" id="profileSub">Farmer • Warangal, Telangana</span><br><br>
+<div class="stats"><div class="stat"><b>12</b><br><span>Trips</span></div><div class="stat"><b>4.8 Star</b><br><span>Rating</span></div><div class="stat"><b>Gold</b><br><span>Member</span></div></div>
+<br><div style="text-align:left;background:#1A2E1A;padding:16px;border-radius:16px;color:#ccc;font-size:14px;line-height:28px">Phone: 9876543210<br>Location: Warangal, Telangana<br>Land: 5 Acres • Paddy<br>Verified Farmer</div>
+<br><button class="btn" onclick="logout()">LOGOUT</button>
+</div>
+</div>
+</div>
+
+<div class="bottom" id="bottomNav" style="display:none"><span id="navHome" class="on" onclick="showTab('homePage','navHome')">Home</span><span id="navBook" onclick="showTab('bookingsPage','navBook')">Bookings</span><span id="navAdd" onclick="showTab('addPage','navAdd')">Add</span><span id="navChat" onclick="showTab('chatPage','navChat')">Chat</span><span id="navProf" onclick="showTab('profilePage','navProf')">Profile</span></div>
+
+<script>
+let role='Farmer';
+let bookings=[];
+function setRole(r){role=r;document.getElementById('btnFarmer').className=r==='Farmer'?'active':'';document.getElementById('btnOwner').className=r==='Owner'?'active':'';}
+function login(){document.getElementById('loginPage').style.display='none';document.getElementById('mainApp').style.display='block';document.getElementById('bottomNav').style.display='flex';if(role==='Owner'){document.getElementById('welcomeText').innerText='Hi, Suresh • Karimnagar';document.getElementById('profileName').innerText='Suresh Reddy';document.getElementById('profileSub').innerText='Owner • Karimnagar, Telangana';document.getElementById('ownerHomeExtra').style.display='block';}else{document.getElementById('ownerHomeExtra').style.display='none';}}
+function logout(){location.reload();}
+function showTab(pageId,navId){['homePage','bookingsPage','addPage','chatPage','profilePage'].forEach(p=>document.getElementById(p).style.display='none');document.getElementById(pageId).style.display='block';['navHome','navBook','navAdd','navChat','navProf'].forEach(n=>document.getElementById(n).className='');document.getElementById(navId).className='on';}
+function bookThis(name,price){bookings.push({name,price});document.getElementById('bookCount').innerText=bookings.length;let html='';bookings.forEach(b=>{html+=`<div class="card"><div><b style="color:white">${b.name}</b><br><span class="price">${b.price} / day</span><br><span class="loc">Confirmed • Tomorrow 7 AM</span><br><button onclick="alert('Calling Owner...')">Call Owner</button></div></div>`});document.getElementById('bookingList').innerHTML=html;alert(name+' Booked Successfully! Check My Bookings');showTab('bookingsPage','navBook');}
+function sendMsg(){let v=document.getElementById('chatInput').value;if(!v) return;document.getElementById('chatMsgs').innerHTML+=`<div class="msg me">${v}</div>`;document.getElementById('chatInput').value='';}
+function setCat(el,cat){document.querySelectorAll('#catBar span').forEach(s=>s.className='');el.className='on';filterCards(cat);}
+function filterCards(cat){let q=document.getElementById('searchInput').value.toLowerCase();let active=document.querySelector('#catBar span.on')?.innerText||'All';if(cat) active=cat;document.querySelectorAll('#cardList .card').forEach(c=>{let name=c.dataset.name.toLowerCase();let ccat=c.dataset.cat;let show=(active==='All'||ccat===active) && name.includes(q);c.style.display=show?'flex':'none';});}
+function addEquipment(){let n=document.getElementById('eqName').value;let c=document.getElementById('eqCat').value;let p=document.getElementById('eqPrice').value;let l=document.getElementById('eqLoc').value||'Warangal';if(!n||!p){alert('Please enter Name and Price');return;}let div=document.createElement('div');div.className='card';div.setAttribute('data-name',n);div.setAttribute('data-cat',c);div.innerHTML=`<img src="https://images.unsplash.com/photo-1530267981375-f0de937f5f13?w=300"><div><b style="color:white">${n}</b> <span class="tag">NEW</span><br><span class="price">Rs. ${p} / day</span><br><span class="loc">${l} • Just Added</span><br><button onclick="bookThis('${n}','Rs. ${p}')">Book Now</button></div>`;document.getElementById('cardList').appendChild(div);alert(n+' Added Successfully!');document.getElementById('eqName').value='';document.getElementById('eqPrice').value='';showTab('homePage','navHome');}
+</script>
+</body>
+</html>
